@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.dotnet/
+tools/
+packages/
+*.apk
+*.zip
+*.user
+*.pfx
+*.p12
+*.jks
+*.keystore
+.env
+.env.*

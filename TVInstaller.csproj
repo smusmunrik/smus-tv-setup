@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Smusmunrik-TV-Setup</AssemblyName>
+    <SmusTvApkPath Condition="'$(SmusTvApkPath)' == '' and Exists('packages\smus-tv-0.6.1.apk')">packages\smus-tv-0.6.1.apk</SmusTvApkPath>
+    <SmusTvApkPath Condition="'$(SmusTvApkPath)' == ''">..\prepared_project\app\build\outputs\apk\release\app-release.apk</SmusTvApkPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="portable\**\*.cs" />
+    <Content Include="help\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(OmitPayload)' != 'true'">
+    <LocalPayload Include="tools\adb.exe" Condition="Exists('tools\adb.exe')" />
+    <LocalPayload Include="tools\AdbWinApi.dll" Condition="Exists('tools\AdbWinApi.dll')" />
+    <LocalPayload Include="tools\AdbWinUsbApi.dll" Condition="Exists('tools\AdbWinUsbApi.dll')" />
+    <LocalPayload Include="tools\NOTICE.txt" Condition="Exists('tools\NOTICE.txt')" />
+    <LocalPayload Include="tools\aapt.exe" Condition="Exists('tools\aapt.exe')" />
+    <LocalPayload Include="tools\libwinpthread-1.dll" Condition="Exists('tools\libwinpthread-1.dll')" />
+    <LocalPayload Include="packages\lampa.apk" Condition="Exists('packages\lampa.apk')" />
+    <LocalPayload Include="packages\happ-4.9.0-beta.apk" Condition="Exists('packages\happ-4.9.0-beta.apk')" />
+    <LocalPayload Include="packages\tvbro-2.1.6.apk" Condition="Exists('packages\tvbro-2.1.6.apk')" />
+    <LocalPayload Include="packages\lazymedia-3.473.apk" Condition="Exists('packages\lazymedia-3.473.apk')" />
+    <LocalPayload Include="packages\smus-tv-browser-gecko.apk" Condition="Exists('packages\smus-tv-browser-gecko.apk')" />
+    <Content Include="@(LocalPayload)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(SmusTvApkPath)" Condition="Exists('$(SmusTvApkPath)')"
+             Link="packages\smus-tv-0.6.1.apk"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
