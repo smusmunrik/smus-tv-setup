@@ -2,10 +2,42 @@
 param(
     [Parameter(Mandatory)]
     [string] $OutputDirectory,
+    [string] $SmusTvApk,
+    [string] $SmusTvApkSha256,
+    [string] $AdbToolsDirectory,
+    [string] $AaptToolsDirectory,
     [switch] $WithoutPayload
 )
 
 $ErrorActionPreference = 'Stop'
+
+if (-not $WithoutPayload) {
+    if ($SmusTvApkSha256 -notmatch '\A[0-9A-Fa-f]{64}\z' -or !$SmusTvApk -or !$AdbToolsDirectory) {
+        throw 'Specify -SmusTvApk, its trusted -SmusTvApkSha256 and -AdbToolsDirectory, or build with -WithoutPayload.'
+    }
+    $SmusTvApk = (Get-Item -LiteralPath $SmusTvApk).FullName
+    if ((Get-FileHash -LiteralPath $SmusTvApk -Algorithm SHA256).Hash -ne $SmusTvApkSha256) {
+        throw 'The input APK does not match the trusted SHA-256.'
+    }
+    $adbFiles = @('adb.exe', 'AdbWinApi.dll', 'AdbWinUsbApi.dll', 'NOTICE.txt')
+    foreach ($name in $adbFiles) {
+        if (!(Test-Path -LiteralPath (Join-Path $AdbToolsDirectory $name) -PathType Leaf)) {
+            throw ('ADB platform-tools input missing: ' + $name)
+        }
+    }
+    if ($AaptToolsDirectory) {
+        foreach ($name in 'aapt.exe', 'libwinpthread-1.dll', 'NOTICE.txt') {
+            if (!(Test-Path -LiteralPath (Join-Path $AaptToolsDirectory $name) -PathType Leaf)) {
+                throw ('AAPT Build Tools input missing: ' + $name)
+            }
+        }
+        $badging = & (Join-Path $AaptToolsDirectory 'aapt.exe') dump badging $SmusTvApk | Out-String
+        if ($LASTEXITCODE -ne 0 -or $badging -notmatch "(?m)^package: name='com\.smus\.cleantv' versionCode='14' versionName='0\.7\.0'" -or
+            $badging -notmatch "(?m)^sdkVersion:'26'") {
+            throw 'The APK must be Smus TV 0.7.0 (code 14, Android API 26 or newer).'
+        }
+    }
+}
 
 $dotnet = (Get-Command dotnet.exe -CommandType Application).Source
 $dotnetDirectory = Split-Path -LiteralPath $dotnet
@@ -56,17 +88,32 @@ $buildOptions = @(
     "-p:OutputPath=$app"
     "-p:RestoreSources=$PSScriptRoot"
     "-p:OmitPayload=$($WithoutPayload.IsPresent.ToString().ToLowerInvariant())"
+    "-p:SmusTvApkSha256=$SmusTvApkSha256"
 )
 & $dotnet $msbuild $project @buildOptions
 if ($LASTEXITCODE -ne 0) {
     throw "Installer build failed with exit code $LASTEXITCODE. Staging directory: $stage"
 }
 
-$apk = Join-Path $app 'packages\smus-tv-0.6.1.apk'
-$expectedHash = 'C7804EED9E04B13F16E7CDEB0E643619EA8656CDA87ACEE6844A4D7DBEF52E23'
-if (-not $WithoutPayload -and (!(Test-Path -LiteralPath $apk -PathType Leaf) -or
-    (Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash -ne $expectedHash)) {
-    throw "The bundled Smus TV APK does not match the verified 0.6.1 build: $apk"
+if (-not $WithoutPayload) {
+    $apkDirectory = Join-Path $app 'packages'
+    $toolsDirectory = Join-Path $app 'tools'
+    $null = [IO.Directory]::CreateDirectory($apkDirectory)
+    $null = [IO.Directory]::CreateDirectory($toolsDirectory)
+    $apk = Join-Path $apkDirectory 'smus-tv.apk'
+    Copy-Item -LiteralPath $SmusTvApk -Destination $apk
+    if ((Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash -ne $SmusTvApkSha256) {
+        throw 'The bundled APK changed during packaging.'
+    }
+    foreach ($name in $adbFiles) {
+        Copy-Item -LiteralPath (Join-Path $AdbToolsDirectory $name) -Destination $toolsDirectory
+    }
+    if ($AaptToolsDirectory) {
+        foreach ($name in 'aapt.exe', 'libwinpthread-1.dll') {
+            Copy-Item -LiteralPath (Join-Path $AaptToolsDirectory $name) -Destination $toolsDirectory
+        }
+        Copy-Item -LiteralPath (Join-Path $AaptToolsDirectory 'NOTICE.txt') -Destination (Join-Path $toolsDirectory 'AAPT-NOTICE.txt')
+    }
 }
 
 $runtime = Join-Path $stage 'runtime'
@@ -79,10 +126,11 @@ foreach ($file in @('dotnet.exe', 'LICENSE.txt', 'ThirdPartyNotices.txt')) {
 foreach ($relative in @('host\fxr', 'shared\Microsoft.NETCore.App', 'shared\Microsoft.WindowsDesktop.App')) {
     Copy-Item -LiteralPath (Join-Path $dotnetDirectory "$relative\$runtimeVersion") -Destination (Join-Path $runtime $relative) -Recurse
 }
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README.md') -Destination $stage
-$projectLicense = Join-Path $PSScriptRoot 'LICENSE.md'
-if (Test-Path -LiteralPath $projectLicense -PathType Leaf) {
-    Copy-Item -LiteralPath $projectLicense -Destination $stage
+foreach ($name in 'README.md', 'README.en.md', 'LICENSE.md', 'NOTICE.md', 'docs') {
+    $source = Join-Path $PSScriptRoot $name
+    if (Test-Path -LiteralPath $source) {
+        Copy-Item -LiteralPath $source -Destination $stage -Recurse
+    }
 }
 $exe = Join-Path $stage 'Smusmunrik-TV-Setup.exe'
 $launcher = Join-Path $PSScriptRoot 'portable\Launcher.cs'

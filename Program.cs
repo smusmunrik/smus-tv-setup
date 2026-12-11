@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO.Compression;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -30,8 +31,10 @@ internal static class SettingsPolicy
 
 internal static class PackagePolicy
 {
-    internal static readonly Apk Launcher = new("Smus TV 0.6.1 — домашний экран", "smus-tv-0.6.1.apk", "com.smus.cleantv", 26,
-        "C7804EED9E04B13F16E7CDEB0E643619EA8656CDA87ACEE6844A4D7DBEF52E23");
+    private static readonly string LauncherSha256 = typeof(PackagePolicy).Assembly
+        .GetCustomAttributes<AssemblyMetadataAttribute>().SingleOrDefault(item => item.Key == "SmusTvApkSha256")?.Value
+        ?? new string('0', 64);
+    internal static readonly Apk Launcher = new("Smus TV 0.7.0 — домашний экран", "smus-tv.apk", "com.smus.cleantv", 26, LauncherSha256);
     // Our own Gecko browser: armeabi-v7a only, about 153 MiB installed.
     internal static readonly Apk Browser = new("Smus TV Browser (Gecko) — экспериментальный, около 153 МБ, не проверен на ТВ", "smus-tv-browser-gecko.apk", "com.smus.tvbrowser.gecko", 26,
         "40B8AFA485D28453813ED0F2E6D94C8C67E5CC51F43B07174DA9CDE2133B0ACF");
@@ -114,13 +117,13 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        if (args.Contains("--self-test")) return SelfTest(requireAllPackages: true);
-        if (args.Contains("--self-test-source")) return SelfTest(requireAllPackages: false);
+        if (args.Contains("--self-test")) return SelfTest(requireLauncher: true);
+        if (args.Contains("--self-test-source")) return SelfTest(requireLauncher: false);
         ApplicationConfiguration.Initialize();
         Application.Run(new MainForm());
         return 0;
     }
-    private static int SelfTest(bool requireAllPackages)
+    private static int SelfTest(bool requireLauncher)
     {
         try
         {
@@ -128,7 +131,7 @@ internal static class Program
                 var path = Path.Combine(AppContext.BaseDirectory, "packages", item.FileName);
                 if (!File.Exists(path))
                 {
-                    if (requireAllPackages) return 1;
+                    if (requireLauncher && item == PackagePolicy.Launcher) return 1;
                     continue;
                 }
                 if (!PackagePolicy.HashMatches(path, item.Sha256)) return 1;
@@ -546,7 +549,7 @@ internal static class Guides
 Если написано offline или unauthorized — посмотрите на экран ТВ и подтвердите разрешение, затем снова нажмите «Найти устройства».
 
 ШАГ 4. УСТАНОВКА
-1. Отметьте галочками нужные приложения. «Smus TV 0.6.1» — домашний экран, «Smus TV Browser» — экспериментальный браузер.
+1. В комплекте отмечен «Smus TV 0.7.0». При необходимости добавьте другие APK из доверенного источника.
 2. При желании выберите «Файл настроек…», чтобы перенести оформление и группы с другого телевизора.
 3. Нажмите «Установить выбранное». Программа сама проверит, хватит ли места, совместима ли версия Android и не подменены ли файлы, и покажет итог — подтвердите.
 4. Если места не хватает, программа скажет, сколько освободить. Сама она ничего не удаляет. Освободить место можно так: Настройки → Приложения → удалите ненужное или нажмите «Очистить кэш» у больших приложений.
