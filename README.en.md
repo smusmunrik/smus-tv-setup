@@ -4,18 +4,21 @@
 
 [Русский](README.md) · [Installation guide](docs/INSTALL.en.md) · [All releases](https://github.com/smusmunrik/smus-tv-setup/releases)
 
-## Download Smus TV 0.7.0 Preview
+## Download Smus TV 0.7.1 Preview
 
 | File | Use it to |
 | --- | --- |
-| [Windows x64 installer (.exe)](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.0-preview/Smus-TV-Setup-0.7.0-Windows-x64.exe) | Install and update from a PC, choose the Home button destination, and restore the stock launcher on compatible firmware. |
-| [Smus TV launcher (.apk)](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.0-preview/smus-tv.apk) | Install directly on a TV or streaming device running Android 8.0 or later. |
+| [Windows x64 installer (.exe)](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/Smus-TV-Setup-0.7.1-Windows-x64.exe) | Install and update from a PC, choose the Home button destination, and restore the stock launcher on compatible firmware. |
+| [Smus TV launcher (.apk)](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/smus-tv.apk) | Install directly on a TV or streaming device running Android 8.0 or later. |
 
-[Preview release notes](https://github.com/smusmunrik/smus-tv-setup/releases/tag/smus-tv-0.7.0-preview) · [SHA-256 checksums](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.0-preview/SHA256SUMS.txt)
+[Preview release notes](https://github.com/smusmunrik/smus-tv-setup/releases/tag/smus-tv-0.7.1-preview) · [SHA-256 checksums](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/SHA256SUMS.txt)
+
+Install this Preview manually from the release assets. The built-in update checker shows stable releases as they become available.
 
 ## What you can do
 
 - **Make the most of your remote.** Keep favorite apps, a clock, and widgets accessible from Home. Airo is built into the launcher.
+- **All 33 themes and the default theme.** Remote controls, interactive features, theme IDs, and saved preferences are preserved. Artwork cleared for publication remains included. Missing artwork shows the message “Полная версия на https://t.me/soft_by_smusmunrik” (“Full version at …”).
 - **Give Home a fresh look.** Rotate themes after a full restart, on wake, or at midnight in the TV’s time zone. Weekly changes start on Monday and monthly changes on the first day of the month.
 - **Free resources when space is tight.** Smus TV clears its own caches and can suggest rarely used apps when low storage keeps recurring. The launcher, Airo, and the Smus TV browser are excluded from these suggestions.
 - **Choose what Home opens.** Switch between Smus TV and the original home screen from the Windows installer. The regular Home selection keeps both launchers enabled.
@@ -24,7 +27,7 @@
 
 ## Compatibility
 
-The installer targets Windows 10 and 11 x64. The TV or streaming device must run Android 8.0 or later and support APK installation. Windows setup also needs access to ADB. Home button behavior depends on the TV firmware. Home selection and restoration were tested with an earlier installer build on Windows 11 and a Starwind TV running Yandex TV. Acceptance testing for 0.7.0 on Sber TV and Windows 10 is still pending.
+The installer targets Windows 10 and 11 x64. The TV or streaming device must run Android 8.0 or later and support APK installation. Windows setup also needs access to ADB. Home button behavior depends on the TV firmware. Home selection and restoration were tested with an earlier installer build on Windows 11 and a Starwind TV running Yandex TV. Acceptance testing for 0.7.1 on Sber TV and Windows 10 is still pending.
 
 ## Build the Windows installer
 

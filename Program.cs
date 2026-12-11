@@ -34,7 +34,7 @@ internal static class PackagePolicy
     private static readonly string LauncherSha256 = typeof(PackagePolicy).Assembly
         .GetCustomAttributes<AssemblyMetadataAttribute>().SingleOrDefault(item => item.Key == "SmusTvApkSha256")?.Value
         ?? new string('0', 64);
-    internal static readonly Apk Launcher = new("Smus TV 0.7.0 — домашний экран", "smus-tv.apk", "com.smus.cleantv", 26, LauncherSha256);
+    internal static readonly Apk Launcher = new("Smus TV 0.7.1 — домашний экран", "smus-tv.apk", "com.smus.cleantv", 26, LauncherSha256);
     // Our own Gecko browser: armeabi-v7a only, about 153 MiB installed.
     internal static readonly Apk Browser = new("Smus TV Browser (Gecko) — экспериментальный, около 153 МБ, не проверен на ТВ", "smus-tv-browser-gecko.apk", "com.smus.tvbrowser.gecko", 26,
         "40B8AFA485D28453813ED0F2E6D94C8C67E5CC51F43B07174DA9CDE2133B0ACF");
@@ -549,7 +549,7 @@ internal static class Guides
 Если написано offline или unauthorized — посмотрите на экран ТВ и подтвердите разрешение, затем снова нажмите «Найти устройства».
 
 ШАГ 4. УСТАНОВКА
-1. В комплекте отмечен «Smus TV 0.7.0». При необходимости добавьте другие APK из доверенного источника.
+1. В комплекте отмечен «Smus TV 0.7.1». При необходимости добавьте другие APK из доверенного источника.
 2. При желании выберите «Файл настроек…», чтобы перенести оформление и группы с другого телевизора.
 3. Нажмите «Установить выбранное». Программа сама проверит, хватит ли места, совместима ли версия Android и не подменены ли файлы, и покажет итог — подтвердите.
 4. Если места не хватает, программа скажет, сколько освободить. Сама она ничего не удаляет. Освободить место можно так: Настройки → Приложения → удалите ненужное или нажмите «Очистить кэш» у больших приложений.

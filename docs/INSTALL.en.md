@@ -1,6 +1,6 @@
 # Install and set up Smus TV
 
-[Русский](INSTALL.ru.md) · [Project overview](../README.en.md) · [Downloads](https://github.com/smusmunrik/smus-tv-setup/releases/tag/smus-tv-0.7.0-preview)
+[Русский](INSTALL.ru.md) · [Project overview](../README.en.md) · [Downloads](https://github.com/smusmunrik/smus-tv-setup/releases/tag/smus-tv-0.7.1-preview)
 
 The Windows installer and TV settings use Russian labels. This guide shows the labels so you can find the corresponding controls.
 
@@ -12,7 +12,7 @@ The Windows installer and TV settings use Russian labels. This guide shows the l
 
 ## Install from Windows
 
-1. Download and run `Smus-TV-Setup-0.7.0-Windows-x64.exe` from the release page. On first run it extracts to your Windows user profile. It includes ADB and the APK and can run as a standard Windows user.
+1. Download and run `Smus-TV-Setup-0.7.1-Windows-x64.exe` from the release page. On first run it extracts to your Windows user profile. It includes ADB and the APK and can run as a standard Windows user.
 2. On the TV, open **Settings → About**. Press OK on **Build number** repeatedly (usually seven times) to enable Developer options. Enable the available debugging option. Menu names depend on your TV firmware.
 3. Connect using a method your device supports.
    - **Wireless debugging with pairing.** On the TV, open **Wireless debugging → Pair with a code**. Enter the pairing address, pairing port, and six-digit code in the installer and click **Сопрячь** (Pair). Then enter the address and port shown on the main wireless debugging screen and click **Подключить** (Connect). Pairing and connection can use different ports.
@@ -49,9 +49,9 @@ adb -s SERIAL install -r .\smus-tv.apk
 
 ## Set up Smus TV
 
-- **Themes.** In Smus TV settings, use **Смена темы после перезагрузки** for rotation after a full restart, **Смена темы при выходе из сна** for each wake, and **Смена темы по расписанию** for scheduled changes at 00:00 in the TV’s time zone. Weekly rotation starts Monday and monthly rotation starts on the first day. If Home is hidden, the next change takes effect when you return to it. Overlapping triggers change the theme once.
+- **Themes.** Open **Настройки → Оформление Smus TV** (Settings → Smus TV appearance) for all 33 themes and the default theme. Theme features and IDs are preserved. An element with missing artwork shows “Полная версия на https://t.me/soft_by_smusmunrik” (“Full version at …”). Use **Смена темы после перезагрузки** for rotation after a full restart, **Смена темы при выходе из сна** for each wake, and **Смена темы по расписанию** for scheduled changes at 00:00 in the TV’s time zone. Weekly rotation starts Monday and monthly rotation starts on the first day. If Home is hidden, the next change takes effect when you return to it. Overlapping triggers change the theme once.
 - **Memory and storage.** **Защита при нехватке памяти** clears Smus TV’s own caches. When storage repeatedly runs low, Smus TV can suggest rarely used apps if you grant **Доступ к статистике приложений** (Usage access). Android asks you to confirm each removal. Airo and the Smus TV browser are excluded. You can disable automatic protection and still clear the cache manually.
-- **Updates.** Download the newer preview APK from Releases and install it over the current app. Android keeps data and settings when both package identity and signing key match. The **Настройки → Обновления** (Settings → Updates) page checks for signed releases when a published channel is available.
+- **Updates.** Download the 0.7.1 Preview APK or use the Windows installer from the same release. Install it over the current app. Android keeps data and settings when the package ID and signing key match. The **Настройки → Обновления** (Settings → Updates) page checks for stable releases as they become available.
 
 ## Troubleshoot
 

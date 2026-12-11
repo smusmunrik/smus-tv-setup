@@ -32,9 +32,9 @@ if (-not $WithoutPayload) {
             }
         }
         $badging = & (Join-Path $AaptToolsDirectory 'aapt.exe') dump badging $SmusTvApk | Out-String
-        if ($LASTEXITCODE -ne 0 -or $badging -notmatch "(?m)^package: name='com\.smus\.cleantv' versionCode='14' versionName='0\.7\.0'" -or
+        if ($LASTEXITCODE -ne 0 -or $badging -notmatch "(?m)^package: name='com\.smus\.cleantv' versionCode='15' versionName='0\.7\.1'" -or
             $badging -notmatch "(?m)^sdkVersion:'26'") {
-            throw 'The APK must be Smus TV 0.7.0 (code 14, Android API 26 or newer).'
+            throw 'The APK must be Smus TV 0.7.1 (code 15, Android API 26 or newer).'
         }
     }
 }

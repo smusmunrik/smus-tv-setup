@@ -9,8 +9,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Smus TV Setup")]
 [assembly: AssemblyCompany("Smusmunrik SOFT")]
 [assembly: AssemblyDescription("Portable Windows x64 installer for Smus TV")]
-[assembly: AssemblyFileVersion("0.7.0.0")]
-[assembly: AssemblyInformationalVersion("0.7.0")]
+[assembly: AssemblyFileVersion("0.7.1.0")]
+[assembly: AssemblyInformationalVersion("0.7.1")]
 
 internal static class SingleFileLauncher
 {
