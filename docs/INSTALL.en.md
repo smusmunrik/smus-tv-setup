@@ -12,7 +12,7 @@ The Windows installer and TV settings use Russian labels. This guide shows the l
 
 ## Install from Windows
 
-1. Download and run `Smus-TV-Setup-0.7.1-Windows-x64.exe` from the release page. On first run it extracts to your Windows user profile. It includes ADB and the APK and can run as a standard Windows user.
+1. Download and run `Smus-TV-Setup-0.7.1-r2-Windows-x64.exe` from the release page. On first run it extracts to your Windows user profile. It includes ADB and the APK and can run as a standard Windows user.
 2. On the TV, open **Settings → About**. Press OK on **Build number** repeatedly (usually seven times) to enable Developer options. Enable the available debugging option. Menu names depend on your TV firmware.
 3. Connect using a method your device supports.
    - **Wireless debugging with pairing.** On the TV, open **Wireless debugging → Pair with a code**. Enter the pairing address, pairing port, and six-digit code in the installer and click **Сопрячь** (Pair). Then enter the address and port shown on the main wireless debugging screen and click **Подключить** (Connect). Pairing and connection can use different ports.
@@ -22,6 +22,15 @@ The Windows installer and TV settings use Russian labels. This guide shows the l
 5. Click **Установить выбранное** (Install selected), review the device and packages, then confirm. The installer checks compatibility and available storage. After installation, find Smus TV in the TV’s app list.
 
 If you build the portable installer from source, place `adb.exe`, `AdbWinApi.dll`, and `AdbWinUsbApi.dll` in `app\tools`. The installer also uses `aapt.exe` and `libwinpthread-1.dll` from the same directory to read metadata when importing your own APK files. [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) · [Android SDK Build-Tools](https://developer.android.com/tools/releases/build-tools)
+
+### Vityaz 55LU1204
+
+On the 55LU1204 with the TP.SK706S.PC822 board (CVTE, Android 11), the usual Developer options page may be unavailable. Owners of the LU1204/LU1207 series describe enabling ADB in the service menu. [4PDA device discussion in Russian](https://4pda.to/forum/index.php?showtopic=1021876&st=300)
+
+1. On the original remote, press **Menu**, then press **1**, **1**, **4**, **7** in quick succession.
+2. If the service menu opens, go to **Debug**. Set only **ADB Enable** to **On** and press Back to exit. If the menu or this switch is absent, check the instructions for your firmware version.
+3. Connect the TV and PC to the same trusted local network. Find the TV’s current IP address in its network settings. In the installer, enter that address with port **5555**, for example `192.168.1.25:5555`.
+4. Click **Подключить** (Connect). Approve the debugging prompt on the TV if it appears. The device may appear as **SMART TV**. Check its IP address and continue the standard Smus TV installation.
 
 ## Install the APK on the TV
 

@@ -8,10 +8,10 @@
 
 | File | Use it to |
 | --- | --- |
-| [Windows x64 installer (.exe)](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/Smus-TV-Setup-0.7.1-Windows-x64.exe) | Install and update from a PC, choose the Home button destination, and restore the stock launcher on compatible firmware. |
+| [Windows x64 installer (.exe)](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/Smus-TV-Setup-0.7.1-r2-Windows-x64.exe) | Install and update from a PC, choose the Home button destination, and restore the stock launcher on compatible firmware. |
 | [Smus TV launcher (.apk)](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/smus-tv.apk) | Install directly on a TV or streaming device running Android 8.0 or later. |
 
-[Preview release notes](https://github.com/smusmunrik/smus-tv-setup/releases/tag/smus-tv-0.7.1-preview) · [SHA-256 checksums](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/SHA256SUMS.txt)
+[Preview release notes](https://github.com/smusmunrik/smus-tv-setup/releases/tag/smus-tv-0.7.1-preview) · [SHA-256 checksums](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/SHA256SUMS-SETUP-r2.txt)
 
 Install this Preview manually from the release assets. The built-in update checker shows stable releases as they become available.
 

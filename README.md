@@ -8,10 +8,10 @@
 
 | Файл | Для чего нужен |
 | --- | --- |
-| [Установщик Windows x64 (.exe)](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/Smus-TV-Setup-0.7.1-Windows-x64.exe) | Установка и обновление с компьютера, выбор экрана «Домой» и восстановление штатной оболочки на совместимой прошивке. |
+| [Установщик Windows x64 (.exe)](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/Smus-TV-Setup-0.7.1-r2-Windows-x64.exe) | Установка и обновление с компьютера, выбор экрана «Домой» и восстановление штатной оболочки на совместимой прошивке. |
 | [Оболочка Smus TV (.apk)](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/smus-tv.apk) | Установка напрямую на телевизор или приставку с Android 8.0 и новее. |
 
-[Заметки о предварительном выпуске](https://github.com/smusmunrik/smus-tv-setup/releases/tag/smus-tv-0.7.1-preview) · [Контрольные суммы SHA-256](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/SHA256SUMS.txt)
+[Заметки о предварительном выпуске](https://github.com/smusmunrik/smus-tv-setup/releases/tag/smus-tv-0.7.1-preview) · [Контрольные суммы SHA-256](https://github.com/smusmunrik/smus-tv-setup/releases/download/smus-tv-0.7.1-preview/SHA256SUMS-SETUP-r2.txt)
 
 Установите Preview вручную из раздела Assets. Встроенная проверка обновлений показывает стабильные выпуски по мере их публикации.
 

@@ -16,6 +16,7 @@
     img { display: block; width: 100%; height: auto; border: 1px solid #d0ddeb; border-radius: .5rem; }
     figcaption { color: #40546f; margin-top: .4rem; }
     .warning { padding: .75rem 1rem; border-left: .25rem solid #974222; background: #fff2e7; }
+    kbd { background: #edf2f8; border: 1px solid #bdcddd; border-radius: .3rem; padding: .1rem .35rem; }
     a { color: #164d99; }
     nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
     li + li { margin-top: .35rem; }
@@ -26,6 +27,7 @@
   <h1>Установщик Smus TV 0.7.1</h1>
   <nav aria-label="Разделы справки">
     <a href="#install">Установка и обновление</a>
+    <a href="#vityaz-55lu1204">Витязь 55LU1204</a>
     <a href="#home">Домашний экран</a>
     <a href="#restore">Восстановление</a>
     <a href="#errors">Ошибки подключения</a>
@@ -42,6 +44,17 @@
       <img src="setup.jpg" alt="Установщик с отмеченным пакетом Smus TV 0.6.1 и кнопкой «Установить выбранное»">
       <figcaption>Вкладка «Установка Android TV» до подключения. Снимок сделан в версии 0.6.1.</figcaption>
     </figure>
+  </section>
+  <section id="vityaz-55lu1204">
+    <h2>Витязь 55LU1204</h2>
+    <p>На 55LU1204 с платой TP.SK706S.PC822 (CVTE, Android 11) обычный экран параметров разработчика может быть недоступен. Владельцы серии LU1204/LU1207 описывают следующий способ включения ADB. <a href="https://4pda.to/forum/index.php?showtopic=1021876&amp;st=300">Обсуждение модели на 4PDA</a></p>
+    <ol>
+      <li>На штатном пульте нажмите <kbd>Menu</kbd>, затем без пауз <kbd>1</kbd> <kbd>1</kbd> <kbd>4</kbd> <kbd>7</kbd>.</li>
+      <li>Если появилось сервисное меню, откройте <strong>Debug</strong> и установите только <strong>ADB Enable</strong> в <strong>On</strong>. Выйдите кнопкой «Назад».</li>
+      <li>Подключите ТВ и ПК к одной доверенной локальной сети. В установщике откройте «Установка Android TV». Введите текущий IP-адрес телевизора с портом <code>5555</code>, например <code>192.168.1.25:5555</code>. Нажмите «Подключить» и подтвердите разрешение на телевизоре, если появится запрос.</li>
+      <li>Нажмите «Найти устройства». В списке телевизор может называться <strong>SMART TV</strong>. Выберите его по IP-адресу и продолжите установку Smus TV.</li>
+    </ol>
+    <p class="warning">Если сервисное меню или пункт <strong>ADB Enable</strong> отсутствуют, уточните способ для своей версии прошивки. Используйте только указанный переключатель.</p>
   </section>
   <section id="home">
     <h2>Домашний экран</h2>
